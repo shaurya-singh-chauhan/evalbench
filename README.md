@@ -2,6 +2,8 @@
 
 > **Decide whether an AI feature is ready to ship using golden eval suites, live Go/No-Go launch guardrails, and LLM unit-economics modeling.**
 
+🚀 **Live Demo:** [https://evalbench-psi.vercel.app](https://evalbench-psi.vercel.app/)
+
 Built as an **AI Product Management** portfolio project by **Shaurya Singh Chauhan** (B.Tech Computer Science — AI & ML, VIT-AP).
 
 ---
