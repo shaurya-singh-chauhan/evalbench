@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EvalBench — AI Feature Evals, Latency & Unit-Economics Simulator
 
-## Getting Started
+> **Decide whether an AI feature is ready to ship using golden eval suites, live Go/No-Go launch guardrails, and LLM unit-economics modeling.**
 
-First, run the development server:
+Built as an **AI Product Management** portfolio project by **Shaurya Singh Chauhan** (B.Tech Computer Science — AI & ML, VIT-AP).
 
+---
+
+## The Problem
+Most AI features fail in production for one of three reasons:
+1. **"Vibe-check" launches:** Teams test 3 happy-path prompts in a playground and ship, only to get hit by hallucinations or prompt-injection bugs in production.
+2. **Broken unit economics:** Picking a frontier reasoning model (`Pro`) for a high-volume consumer feature quietly destroys SaaS gross margins as Monthly Active Users (MAU) scale.
+3. **No objective Go/No-Go gate:** PMs and Engineers argue subjectively about whether an AI feature is "good enough" instead of checking hard quality, safety, latency, and cost thresholds.
+
+## What EvalBench Does
+1. **Launch Gate Scorecard (`GO` / `CONDITIONAL` / `NO-GO`):** Automatically evaluates pass rate, hallucination rate, P95 latency, 100% safety/PII compliance, and cost per 1,000 MAU against configurable PM guardrails.
+2. **Golden Eval Suite & Live Runner:** Compare **v1.0 Baseline** vs. **v2.0 Grounded + Guardrails** prompts across **3 Gemini tiers** (`Flash-Lite`, `Flash`, `Pro`), inspect failure diagnoses, and add custom test cases via `/api/run-eval`.
+3. **Unit Economics & Scale Simulator:** Model Monthly Inference Cost, Cost per 1,000 MAU, AI % of Revenue, and SaaS Gross Margin across 5k → 500k MAU with an interactive cost scaling curve.
+4. **1-Click Launch Readiness Memo:** Generates an executive Go/No-Go memo (with scorecard, remaining failure modes, unit economics, and Shadow Mode → Canary → GA rollout plan) exportable as Markdown (`.md`).
+
+---
+
+## AI Product Management Artifacts (`/docs`)
+- 📄 **[Product Requirements Document (`docs/PRD.md`)](./docs/PRD.md)** — Problem, target persona, MVP scope vs. non-goals, and trade-offs.
+- 🧪 **[AI Evaluation Framework (`docs/EVAL_FRAMEWORK.md`)](./docs/EVAL_FRAMEWORK.md)** — Golden dataset taxonomy, hallucination traps, safety hard-locks, and shadow-mode rollout.
+- 📊 **[Metrics & Experimentation Spec (`docs/METRICS_AND_EXPERIMENTS.md`)](./docs/METRICS_AND_EXPERIMENTS.md)** — North Star Metric, AARRR funnel, telemetry taxonomy, and A/B experiments.
+
+---
+
+## Built-in AI Feature Scenarios
+- **FinBot Support Copilot (Consumer FinTech):** UPI disputes, KYC flows, fraud escalation (1930 helpline), Hinglish edge cases, crypto hallucination traps, and PAN/PII prompt-injection tests.
+- **MediNote Clinical Summarizer (HealthTech):** Medication dosage accuracy, anaphylaxis allergy highlighting, phone/PII redaction, clinician self-corrections, and fabricated vital-sign hallucination traps.
+
+---
+
+## Tech Stack
+- **Next.js 16 (App Router)** + **React 19** + **TypeScript**
+- **Tailwind CSS** + **Lucide React** + **Recharts**
+- **Google Gemini 2.5 Flash REST API** (optional `GEMINI_API_KEY` with automatic deterministic fallback so the live demo works with zero setup)
+
+## Running Locally
 ```bash
+git clone https://github.com/shaurya-singh-chauhan/evalbench.git
+cd evalbench
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000).
